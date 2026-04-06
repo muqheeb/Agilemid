@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Analyser</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 { text-align: center; color: #1e293b; margin-bottom: 1.5rem; }
+
+        .input-group { margin-bottom: 1rem; }
+
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #475569; }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover { background-color: #1d4ed8; }
+
+        #result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+            text-align: center;
+        }
+
+        .eligible { background-color: #dcfce7; color: var(--success); border: 1px solid var(--success); }
+        .ineligible { background-color: #fee2e2; color: var(--danger); border: 1px solid var(--danger); }
+        
+        .warning-text { font-weight: bold; text-transform: uppercase; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Attendance Analyser</h2>
+    
+    <div class="input-group">
+        <label>Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter name">
+    </div>
+
+    <div class="input-group">
+        <label>Classes Attended</label>
+        <input type="number" id="attended" placeholder="e.g. 45">
+    </div>
+
+    <div class="input-group">
+        <label>Total Classes</label>
+        <input type="number" id="total" placeholder="e.g. 60">
+    </div>
+
+    <button onclick="calculateAttendance()">Analyse Eligibility</button>
+
+    <div id="result">
+        <div id="stats"></div>
+        <div id="statusBox"></div>
+        <span id="warning" class="warning-text"></span>
+    </div>
+</div>
+
+<script>
+    function calculateAttendance() {
+        const name = document.getElementById('studentName').value;
+        const attended = parseInt(document.getElementById('attended').value);
+        const total = parseInt(document.getElementById('total').value);
+        const resultDiv = document.getElementById('result');
+        
+        if (!name || isNaN(attended) || isNaN(total) || total <= 0) {
+            alert("Please enter valid details");
+            return;
+        }
+
+        const percentage = (attended / total) * 100;
+        const isEligible = percentage >= 75;
+
+        // Display Logic
+        resultDiv.style.display = "block";
+        resultDiv.className = isEligible ? "eligible" : "ineligible";
+        
+        document.getElementById('stats').innerHTML = `<strong>${name}</strong>: ${percentage.toFixed(2)}% Attendance`;
+        document.getElementById('statusBox').innerText = isEligible ? "Status: ELIGIBLE FOR EXAM" : "Status: INELIGIBLE";
+        
+        const warningSpan = document.getElementById('warning');
+        if (!isEligible) {
+            warningSpan.innerText = "⚠️ WARNING: LOW ATTENDANCE";
+        } else {
+            warningSpan.innerText = "";
+        }
+    }
+</script>
+
+</body>
+</html>
